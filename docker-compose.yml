@@ -1,0 +1,34 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: pgperf-postgres
+    environment:
+      POSTGRES_DB: pgperf
+      POSTGRES_USER: lab
+      POSTGRES_PASSWORD: lab
+    ports:
+      - "5433:5432"          # 5433 on your Mac, so it never clashes with another local Postgres
+    command:
+      - postgres
+      - -c
+      - shared_preload_libraries=pg_stat_statements   # records stats for every query
+      - -c
+      - pg_stat_statements.track=all
+      - -c
+      - track_io_timing=on                            # adds I/O timing to EXPLAIN (BUFFERS)
+      - -c
+      - log_min_duration_statement=200                # logs any query slower than 200 ms
+      - -c
+      - max_connections=200
+    shm_size: 256mb                                   # parallel queries need shared memory
+    volumes:
+      - ./db/init:/docker-entrypoint-initdb.d:ro      # runs once, on first start
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U lab -d pgperf"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  pgdata:

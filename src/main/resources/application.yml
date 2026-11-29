@@ -1,0 +1,36 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: pg-perf-lab
+  datasource:
+    url: jdbc:postgresql://localhost:5433/pgperf?ApplicationName=pg-perf-lab
+    username: lab
+    password: lab
+    hikari:
+      pool-name: LabPool
+      # Override per run, e.g.  POOL_SIZE=5 mvn spring-boot:run
+      maximum-pool-size: ${POOL_SIZE:10}
+      minimum-idle: ${POOL_SIZE:10}
+      # How long a request waits for a free connection before failing.
+      # Kept short so pool exhaustion shows up as errors instead of silent waiting.
+      connection-timeout: ${POOL_TIMEOUT_MS:3000}
+  jpa:
+    open-in-view: false          # release the DB connection when the service method returns, not after JSON rendering
+    hibernate:
+      ddl-auto: validate         # schema comes from db/init; Hibernate only checks it matches the entity
+    properties:
+      hibernate:
+        format_sql: true
+    show-sql: ${SHOW_SQL:false}  # SHOW_SQL=true prints every SQL statement the API sends
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics
+  metrics:
+    distribution:
+      percentiles:
+        http.server.requests: 0.5,0.95,0.99

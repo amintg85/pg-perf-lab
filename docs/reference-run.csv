@@ -1,0 +1,11 @@
+timestamp,label,concurrency,duration_s,requests,errors,rps,mean_ms,p50_ms,p95_ms,p99_ms,max_ms,url
+2026-11-29T02:14:48.414011,before-by-id,20,20,67336,0,3366.8,5.93,3.88,16.45,36.50,179.16,"http://localhost:8081/api/customers/{rand:1:1000000}"
+2026-11-29T02:15:14.769482,before-by-email,20,20,787,0,39.4,491.92,377.91,1308.14,1857.84,2442.06,"http://localhost:8081/api/customers/by-email?email=user{rand:1:1000000}@example.com"
+2026-11-29T02:15:41.419545,before-search,20,20,396,0,19.8,1003.32,955.97,1580.69,1795.09,1944.98,"http://localhost:8081/api/customers/search?city={pick:London,Paris,Berlin,Madrid,Rome,Oslo,Dublin,Austin}&status=ACTIVE&page={rand:0:5}&size=20"
+2026-11-29T02:16:51.44366,after-by-email,20,20,112795,0,5639.8,3.54,2.73,7.82,13.96,178.61,"http://localhost:8081/api/customers/by-email?email=user{rand:1:1000000}@example.com"
+2026-11-29T02:17:17.727186,after-search,20,20,15123,0,756.2,26.44,23.42,44.57,73.93,424.66,"http://localhost:8081/api/customers/search?city={pick:London,Paris,Berlin,Madrid,Rome,Oslo,Dublin,Austin}&status=ACTIVE&page={rand:0:5}&size=20"
+2026-11-29T02:17:45.381858,after-search-deep,20,20,2506,0,125.3,160.02,105.62,409.17,1468.00,1823.89,"http://localhost:8081/api/customers/search?city={pick:London,Paris,Berlin,Madrid,Rome,Oslo,Dublin,Austin}&status=ACTIVE&page={rand:900:1000}&size=20"
+2026-11-29T02:18:11.850368,after-feed,20,20,47221,0,2361.1,8.47,5.31,20.46,55.36,753.98,"http://localhost:8081/api/customers/feed?city={pick:London,Paris,Berlin,Madrid,Rome,Oslo,Dublin,Austin}&status=ACTIVE&afterDate=2016-0{rand:1:9}-15&afterId=999999&size=20"
+2026-11-29T02:25:56.093509,pool-2-c60,60,15,6745,0,449.7,133.36,128.79,188.14,240.51,417.28,"http://localhost:8081/api/customers/search?city={pick:London,Paris,Berlin,Madrid,Rome,Oslo,Dublin,Austin}&status=ACTIVE&page={rand:0:5}&size=20"
+2026-11-29T02:26:22.449691,pool-10-c60,60,15,10899,0,726.6,82.49,68.28,170.61,283.76,865.18,"http://localhost:8081/api/customers/search?city={pick:London,Paris,Berlin,Madrid,Rome,Oslo,Dublin,Austin}&status=ACTIVE&page={rand:0:5}&size=20"
+2026-11-29T02:26:48.682662,pool-50-c60,60,15,10051,0,670.1,89.35,76.60,190.21,298.92,518.63,"http://localhost:8081/api/customers/search?city={pick:London,Paris,Berlin,Madrid,Rome,Oslo,Dublin,Austin}&status=ACTIVE&page={rand:0:5}&size=20"
